@@ -50,7 +50,7 @@
         /* =========================================================
 02. RESET & BASE
         ========================================================= */
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+- { box-sizing: border-box; margin: 0; padding: 0; }
         html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
         body {
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -288,7 +288,7 @@
         .dock-btn:hover::before { opacity: 1; box-shadow: 0 0 10px currentColor; }
         .dock-btn svg { width: 24px; height: 24px; filter: drop-shadow(0 0 5px currentColor); }
 
-        .table-container { border-radius: 24px; border: 1px solid var(--border-glass); background: var(--bg-glass); overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.3); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); position: relative; }
+        .table-container { border-radius: 24px; border: 1px solid var(--border-glass); background: var(--bg-glass); overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.3); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); position: relative; margin-bottom: 24px; }
         .table-wrapper { overflow-x: auto; max-height: 400px; -webkit-overflow-scrolling: touch; }
         .table-wrapper::-webkit-scrollbar { display: none; }
         table { width: 100%; border-collapse: collapse; font-size: 13px; }
@@ -426,6 +426,16 @@
             font-weight: 800;
             color: var(--text-main);
         }
+        .activity-order-num {
+            font-size: 10px;
+            font-weight: 800;
+            color: var(--text-muted);
+            font-family: 'JetBrains Mono', monospace;
+            background: var(--bg-glass-heavy);
+            padding: 1px 6px;
+            border-radius: 6px;
+            border: 1px solid var(--border-glass);
+        }
         .activity-action-tag {
             font-size: 10px;
             font-weight: 800;
@@ -465,7 +475,7 @@
             border: 1px solid var(--border-glass);
             border-radius: 24px;
             padding: 18px 20px;
-            margin-bottom: 24px;
+            margin-bottom: 0;
             box-shadow: var(--shadow-soft);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
@@ -627,121 +637,163 @@
         }
 
         /* =========================================================
-13. PRIORITY SCHEDULE PANEL (LỊCH ƯU TIÊN – TÙNG)
+13. TOP 3 NHÂN VIÊN ĐĂNG KÝ NHIỀU GIỜ NHẤT
         ========================================================= */
-        .priority-section {
+        .top3-panel {
             background: var(--bg-glass);
             border: 1px solid var(--border-glass);
-            border-radius: 16px;
-            padding: 16px;
-            margin-bottom: 20px;
+            border-radius: 24px;
+            padding: 18px 20px;
+            margin-bottom: 24px;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: var(--shadow-soft);
         }
-        .priority-header {
+        .top3-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            margin-bottom: 12px;
+            margin-bottom: 14px;
             padding-bottom: 10px;
             border-bottom: 1px solid var(--border-glass);
+            flex-wrap: wrap;
         }
-        .priority-title {
+        .top3-title {
             display: flex;
             align-items: center;
             gap: 8px;
-            font-size: 13px;
+            font-size: 12px;
             font-weight: 800;
-            letter-spacing: 0.4px;
-            color: var(--text-main);
             text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-main);
         }
-        .priority-count {
-            font-size: 11px;
-            font-weight: 700;
-            color: var(--text-muted);
-            background: var(--input-bg);
-            border: 1px solid var(--border-glass);
-            padding: 2px 8px;
-            border-radius: 999px;
-            white-space: nowrap;
-        }
-        .priority-list {
+        .top3-list {
             display: flex;
             flex-direction: column;
             gap: 10px;
         }
-        .priority-card {
-            background: var(--bg-glass-heavy);
+        .top3-card {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 14px 16px;
+            border-radius: 18px;
+            background: var(--input-bg);
             border: 1px solid var(--border-glass);
-            border-radius: 12px;
-            padding: 12px 14px;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
         }
-        .priority-card-head {
+        .top3-card:hover {
+            transform: translateY(-2px);
+        }
+        .top3-card.rank-1 {
+            border-color: rgba(245, 158, 11, 0.55);
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), var(--input-bg));
+            box-shadow: 0 6px 20px rgba(245, 158, 11, 0.12);
+        }
+        .top3-card.rank-2 {
+            border-color: rgba(148, 163, 184, 0.55);
+            background: linear-gradient(135deg, rgba(148, 163, 184, 0.16), var(--input-bg));
+        }
+        .top3-card.rank-3 {
+            border-color: rgba(180, 83, 9, 0.5);
+            background: linear-gradient(135deg, rgba(180, 83, 9, 0.16), var(--input-bg));
+        }
+        .top3-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 8px;
-            flex-wrap: wrap;
-            margin-bottom: 10px;
+            gap: 12px;
         }
-        .priority-emp-name {
-            display: inline-flex;
+        .top3-left {
+            display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 12px;
+            min-width: 0;
+        }
+        .top3-badge {
+            width: 34px;
+            height: 34px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 13px;
+            font-family: 'JetBrains Mono', monospace;
+            flex-shrink: 0;
+        }
+        .rank-1 .top3-badge {
+            background: linear-gradient(135deg, #fbbf24, #d97706);
+            color: #0f172a;
+            box-shadow: 0 0 12px rgba(245, 158, 11, 0.45);
+        }
+        .rank-2 .top3-badge {
+            background: linear-gradient(135deg, #e2e8f0, #94a3b8);
+            color: #0f172a;
+            box-shadow: 0 0 10px rgba(148, 163, 184, 0.35);
+        }
+        .rank-3 .top3-badge {
+            background: linear-gradient(135deg, #fdba74, #b45309);
+            color: #0f172a;
+            box-shadow: 0 0 10px rgba(180, 83, 9, 0.35);
+        }
+        .top3-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+        }
+        .top3-name {
             font-size: 14px;
             font-weight: 800;
             color: var(--text-main);
-        }
-        .priority-role-tag {
-            font-size: 10px;
-            font-weight: 700;
-            color: var(--info);
-            background: var(--info-bg);
-            border: 1px solid rgba(59, 130, 246, 0.25);
-            padding: 2px 7px;
-            border-radius: 6px;
-            letter-spacing: 0.3px;
-            text-transform: uppercase;
-        }
-        .priority-meta-time {
-            font-size: 11px;
-            color: var(--text-muted);
-            font-family: 'JetBrains Mono', monospace;
-            font-weight: 500;
-        }
-        .priority-shifts-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
-            gap: 6px;
-        }
-        .priority-shift-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 6px;
-            padding: 6px 8px;
-            border-radius: 8px;
-            background: var(--input-bg);
-            border: 1px solid var(--border-glass);
-        }
-        .priority-day-label {
-            font-size: 11.5px;
-            font-weight: 700;
-            color: var(--text-muted);
             white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
-        .priority-shift-item .shift-badge {
-            padding: 2px 6px;
-            font-size: 10.5px;
-            border-radius: 6px;
-            box-shadow: none;
+        .top3-meta {
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--text-muted);
         }
-        .priority-empty {
+        .top3-hours {
+            font-size: 16px;
+            font-weight: 800;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--text-main);
+            white-space: nowrap;
+            text-align: right;
+        }
+        .rank-1 .top3-hours { color: #fbbf24; }
+        .rank-2 .top3-hours { color: #cbd5e1; }
+        .rank-3 .top3-hours { color: #fb923c; }
+        :root[data-theme="light"] .rank-1 .top3-hours { color: #b45309; }
+        :root[data-theme="light"] .rank-2 .top3-hours { color: #475569; }
+        :root[data-theme="light"] .rank-3 .top3-hours { color: #9a3412; }
+
+        .top3-progress-track {
+            width: 100%;
+            height: 6px;
+            border-radius: 999px;
+            background: var(--border-glass);
+            overflow: hidden;
+        }
+        .top3-progress-fill {
+            height: 100%;
+            border-radius: 999px;
+            transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .rank-1 .top3-progress-fill { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+        .rank-2 .top3-progress-fill { background: linear-gradient(90deg, #64748b, #cbd5e1); }
+        .rank-3 .top3-progress-fill { background: linear-gradient(90deg, #b45309, #fb923c); }
+        .top3-empty {
             font-size: 12.5px;
             color: var(--text-muted);
             font-style: italic;
-            padding: 10px 0 4px;
             text-align: center;
+            padding: 12px 0;
         }
 
         /* Vùng chứa ẩn cho YouTube IFrame Player */
@@ -769,9 +821,8 @@
             .toast.show { transform: translateY(0); }
             .bm-input-row { flex-direction: column; }
             .bm-controls-row { justify-content: center; }
-            .priority-section { padding: 14px; }
-            .priority-card { padding: 10px 12px; }
-            .priority-shifts-grid { grid-template-columns: repeat(2, 1fr); }
+            .top3-panel { padding: 16px; }
+            .top3-card { padding: 12px 14px; }
         }
     </style>
 </head>
@@ -928,6 +979,7 @@
                 <button id="logoutBtn" class="btn-exit" data-i18n="lockSys">Khóa Hệ Thống</button>
             </div>
 
+            <!-- 1. DASHBOARD THỐNG KÊ TỔNG QUAN -->
             <div class="bento-grid">
                 <div class="bento-card">
                     <svg class="bento-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
@@ -941,6 +993,28 @@
                 </div>
             </div>
 
+            <!-- 2. BẢNG TOP 3 NHÂN VIÊN ĐĂNG KÝ NHIỀU GIỜ NHẤT -->
+            <section class="top3-panel" id="top3HoursPanel" aria-label="Top 3 nhân viên đăng ký nhiều giờ làm nhất">
+                <div class="top3-header">
+                    <div class="top3-title">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                            <path d="M4 22h16"></path>
+                            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+                        </svg>
+                        <span data-i18n="top3Title">Top 3 Nhân Viên Đăng Ký Nhiều Giờ Nhất</span>
+                    </div>
+                    <span class="live-badge"><span class="dot"></span>LIVE</span>
+                </div>
+                <div class="top3-list" id="top3List">
+                    <div class="top3-empty" data-i18n="emptyData">Không có dữ liệu trong tuần này.</div>
+                </div>
+            </section>
+
+            <!-- 3. CÁC NÚT ĐIỀU KHIỂN QUẢN LÝ -->
             <div class="action-dock">
                 <div class="dock-btn success" id="unlockBtn">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path></svg> 
@@ -956,7 +1030,25 @@
                 </div>
             </div>
 
-            <!-- TRÌNH PHÁT & CÀI ĐẶT NHẠC NỀN (CHỈ HIỂN THỊ TRONG QUẢN LÝ NHÂN SỰ) -->
+            <!-- 4. HOẠT ĐỘNG ĐĂNG KÝ REALTIME (SẮP XẾP SỚM NHẤT -> MUỘN NHẤT) -->
+            <section class="activity-panel" id="realtimeActivityPanel">
+                <div class="activity-header">
+                    <div class="activity-title">
+                        <span data-i18n="recentActivity">Hoạt Động Đăng Ký Realtime</span>
+                    </div>
+                    <span class="live-badge"><span class="dot"></span>LIVE</span>
+                </div>
+                <div class="activity-list" id="activityList">
+                    <div class="activity-empty" data-i18n="emptyData">Không có dữ liệu trong tuần này.</div>
+                </div>
+            </section>
+
+            <!-- 5. BẢNG LỊCH ĐĂNG KÝ NHÂN VIÊN (CHUNG, TÙNG LUÔN ĐỨNG ĐẦU) -->
+            <div class="table-container">
+                <div id="excelTable" class="table-wrapper"></div>
+            </div>
+
+            <!-- 6. NHẠC NỀN TỰ ĐỘNG PHÁT (CUỐI CÙNG KHU VỰC QUẢN LÝ) -->
             <section class="bg-music-admin-card" id="bgMusicAdminCard">
                 <div class="bm-header">
                     <div class="bm-title">
@@ -1012,26 +1104,6 @@
                     Hỗ trợ cả link YouTube (youtu.be, youtube.com) và URL âm thanh trực tiếp (MP3 / WAV / OGG / M4A). Để trống và nhấn Lưu để tắt nhạc nền.
                 </div>
             </section>
-
-            <!-- Lịch sử đăng ký / cập nhật realtime -->
-            <section class="activity-panel" id="realtimeActivityPanel">
-                <div class="activity-header">
-                    <div class="activity-title">
-                        <span data-i18n="recentActivity">Hoạt Động Đăng Ký Realtime</span>
-                    </div>
-                    <span class="live-badge"><span class="dot"></span>LIVE</span>
-                </div>
-                <div class="activity-list" id="activityList">
-                    <div class="activity-empty" data-i18n="emptyData">Không có dữ liệu trong tuần này.</div>
-                </div>
-            </section>
-
-            <!-- Khu vực hiển thị riêng biệt Lịch ưu tiên – Tùng -->
-            <div id="priorityAdminContainer"></div>
-
-            <div class="table-container">
-                <div id="excelTable" class="table-wrapper"></div>
-            </div>
         </div>
     </main>
 </div>
@@ -1064,6 +1136,8 @@
             supportTitle: "Trung Tâm Thông Báo", 
             supportDesc: "Nhằm đảm bảo trải nghiệm tốt nhất, nếu bạn gặp bất kỳ khó khăn nào trong thao tác hoặc phát hiện điểm bất cập của hệ thống, vui lòng liên hệ <strong style='color: var(--primary); font-size: 15px;'>host LanAnh</strong>. Chúng tôi sẽ tiếp nhận và xử lý ngay lập tức.",
             dayTitle: "Ngày", listTitle: "Danh sách nhân sự đăng ký",
+            top3Title: "Top 3 Nhân Viên Đăng Ký Nhiều Giờ Nhất",
+            hoursUnit: "giờ", shiftsUnit: "ca",
             recentActivity: "Hoạt Động Đăng Ký Realtime",
             regAtLabel: "Đăng ký lúc", updAtLabel: "Cập nhật lúc", tagNew: "Mới", tagUpdated: "Cập nhật",
             bmAdminTitle: "Nhạc Nền Tự Động Phát",
@@ -1080,6 +1154,8 @@
             supportTitle: "Notification Center", 
             supportDesc: "To ensure the best experience, if you encounter any difficulties or identify any system issues, please contact <strong style='color: var(--primary); font-size: 15px;'>host PhuongAnh</strong>. We will address and resolve them immediately.",
             dayTitle: "Date", listTitle: "Registered Staff",
+            top3Title: "Top 3 Most Registered Hours",
+            hoursUnit: "hrs", shiftsUnit: "shifts",
             recentActivity: "Realtime Registration Activity",
             regAtLabel: "Registered at", updAtLabel: "Updated at", tagNew: "New", tagUpdated: "Updated",
             bmAdminTitle: "Auto-Play Background Music",
@@ -1096,6 +1172,8 @@
             supportTitle: "通知中心", 
             supportDesc: "为了确保最佳体验，如果您在操作中遇到任何困难或发现系统问题，请联系 <strong style='color: var(--primary); font-size: 15px;'>host PhuongAnh</strong>。我们将立即处理并解决。",
             dayTitle: "日期", listTitle: "员工名单",
+            top3Title: "排班工时前三名",
+            hoursUnit: "小时", shiftsUnit: "班次",
             recentActivity: "实时注册动态",
             regAtLabel: "注册于", updAtLabel: "更新于", tagNew: "新增", tagUpdated: "已更新",
             bmAdminTitle: "自动播放背景音乐",
@@ -1112,6 +1190,8 @@
             supportTitle: "알림 센터", 
             supportDesc: "최상의 경험을 보장하기 위해 시스템 작동 중 어려움을 겪거나 문제를 발견하면 <strong style='color: var(--primary); font-size: 15px;'>host PhuongAnh</strong> 에게 문의하십시오. 즉시 처리하고 해결해 드리겠습니다.",
             dayTitle: "날짜", listTitle: "직원 명단",
+            top3Title: "최다 근무 시간 TOP 3",
+            hoursUnit: "시간", shiftsUnit: "교대",
             recentActivity: "실시간 등록 활동",
             regAtLabel: "등록 시간", updAtLabel: "수정 시간", tagNew: "신규", tagUpdated: "수정됨",
             bmAdminTitle: "자동 재생 배경 음악",
@@ -1128,6 +1208,8 @@
             supportTitle: "通知センター", 
             supportDesc: "最高の体験を保証するため、操作中に困難が生じたり、システムの問題を発見した場合は、<strong style='color: var(--primary); font-size: 15px;'>host PhuongAnh</strong> にご連絡ください。直ちに対応し、解決いたします。",
             dayTitle: "日付", listTitle: "スタッフリスト",
+            top3Title: "登録時間トップ3",
+            hoursUnit: "時間", shiftsUnit: "シフト",
             recentActivity: "リアルタイム登録履歴",
             regAtLabel: "登録日時", updAtLabel: "更新日時", tagNew: "新規", tagUpdated: "更新",
             bmAdminTitle: "自動再生BGM",
@@ -1194,6 +1276,19 @@
         { id: "2C(C1+C2)", label: "C1 + C2", class: "badge-double" },
         { id: "2C(C2+C3)", label: "C2 + C3", class: "badge-double" }
     ];
+
+    function getShiftHours(shiftCode) {
+        if (!shiftCode || typeof shiftCode !== "string") return 0;
+        const code = shiftCode.trim().toUpperCase();
+        if (code === "C1" || code === "C2" || code === "C3") return 5.5;
+        if (code === "F1" || code === "F2") return 8;
+        if (code.startsWith("2C")) return 11;
+        return 0;
+    }
+
+    function formatHours(hours) {
+        return Number.isInteger(hours) ? String(hours) : hours.toFixed(1).replace(".", ",");
+    }
 
     function formatVNDateTime(ms) {
         if (!ms) return { time: "--:--:--", date: "--/--/----", full: "--:--:-- – --/--/----" };
@@ -2111,20 +2206,27 @@
         updateBgmUI();
     }
 
-    // --- 12. LOGIC QUẢN LÝ NHÂN SỰ REALTIME (onValue + THỜI GIAN ĐĂNG KÝ/CẬP NHẬT) ---
+    // --- 12. LOGIC QUẢN LÝ NHÂN SỰ REALTIME (TOP 3 GIỜ, ACTIVITY SỚM NHẤT, BẢNG CHUNG TÙNG ĐẦU TIÊN) ---
     let prevTotalUsers = 0;
     let prevTotalShifts = 0;
 
+    function isTungName(name) {
+        const n = String(name || "").toLowerCase();
+        return n.includes('tùng') || n.includes('tung');
+    }
+
     function getEmployeeTimeInfo(employeeData) {
-        const regMs = employeeData?.registeredAt || employeeData?.timestamp || null;
-        const updMs = employeeData?.updatedAt || employeeData?.updatedAtClient || null;
+        const regMs = Number(employeeData?.registeredAt || employeeData?.timestamp || 0);
+        const updMs = Number(employeeData?.updatedAt || employeeData?.updatedAtClient || 0);
         const isUpdated = Boolean(employeeData?.isUpdated && updMs);
-        const latestMs = isUpdated ? updMs : (regMs || employeeData?.timestamp || 0);
+        const latestMs = isUpdated ? updMs : regMs;
 
         const regFormatted = employeeData?.registeredTimeStr || (regMs ? formatVNDateTime(regMs).full : "");
         const updFormatted = employeeData?.updatedTimeStr || (updMs ? formatVNDateTime(updMs).full : "");
 
         return {
+            regMs,
+            updMs,
             isUpdated,
             latestMs,
             regFormatted,
@@ -2154,25 +2256,20 @@
 
     function renderAdminData(data) {
         const tableContainer = document.getElementById("excelTable");
-        const priorityContainer = document.getElementById("priorityAdminContainer");
         const activityList = document.getElementById("activityList");
+        const top3List = document.getElementById("top3List");
 
-        const allNames = Object.keys(data || {}).sort((a, b) => a.localeCompare(b));
-        if (allNames.length === 0) {
+        // Sắp xếp danh sách nhân viên cho bảng lịch: Tùng luôn đứng đầu tiên, các nhân viên còn lại giữ thứ tự localeCompare
+        const baseSortedNames = Object.keys(data || {}).sort((a, b) => a.localeCompare(b));
+        const orderedNames = [
+            ...baseSortedNames.filter(isTungName),
+            ...baseSortedNames.filter(name => !isTungName(name))
+        ];
+
+        if (orderedNames.length === 0) {
             tableContainer.innerHTML = `<div style="padding: 40px; color: var(--text-muted); text-align: center; font-weight: 600;">${t('emptyData')}</div>`;
-            priorityContainer.innerHTML = `
-                <section class="priority-section">
-                    <div class="priority-header">
-                        <div class="priority-title">
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--info)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-                            <span>LỊCH ƯU TIÊN – TÙNG</span>
-                        </div>
-                        <span class="priority-count">0 nhân sự</span>
-                    </div>
-                    <div class="priority-empty">Chưa có lịch đăng ký ưu tiên.</div>
-                </section>
-            `;
             activityList.innerHTML = `<div class="activity-empty">${t('emptyData')}</div>`;
+            if (top3List) top3List.innerHTML = `<div class="top3-empty">${t('emptyData')}</div>`;
             animateNumberCounter("totalUsers", prevTotalUsers, 0, 400);
             animateNumberCounter("totalShifts", prevTotalShifts, 0, 400);
             prevTotalUsers = 0;
@@ -2180,135 +2277,130 @@
             return;
         }
 
-        const isSpecialAdmin = (name) => {
-            const n = name.toLowerCase();
-            return n.includes('tùng') || n.includes('tung');
-        };
-
-        const adminNames = allNames.filter(isSpecialAdmin);
-        const countUsers = allNames.length;
+        const countUsers = orderedNames.length;
         let countShifts = 0;
 
-        // 0. LỊCH SỬ HOẠT ĐỘNG ĐĂNG KÝ / CẬP NHẬT REALTIME
+        // 1. TÍNH TỔNG SỐ GIỜ & SỐ CA CHO TỪNG NHÂN VIÊN -> BẢNG TOP 3
+        const hoursStats = orderedNames.map(name => {
+            const employeeData = data[name] || {};
+            const lichData = (employeeData && typeof employeeData === 'object') ? employeeData.lich : null;
+            let totalHours = 0;
+            let shiftCount = 0;
+
+            if (lichData && typeof lichData === 'object') {
+                DAYS.forEach(day => {
+                    const shiftCode = lichData[day];
+                    if (shiftCode) {
+                        shiftCount++;
+                        totalHours += getShiftHours(shiftCode);
+                    }
+                });
+            }
+
+            return { name, totalHours, shiftCount };
+        }).filter(item => item.shiftCount > 0)
+          .sort((a, b) => {
+              if (b.totalHours !== a.totalHours) return b.totalHours - a.totalHours;
+              if (b.shiftCount !== a.shiftCount) return b.shiftCount - a.shiftCount;
+              return a.name.localeCompare(b.name);
+          });
+
+        const top3 = hoursStats.slice(0, 3);
+        const maxHours = top3.length > 0 ? Math.max(top3[0].totalHours, 1) : 1;
+
+        if (top3List) {
+            if (top3.length === 0) {
+                top3List.innerHTML = `<div class="top3-empty">${t('emptyData')}</div>`;
+            } else {
+                top3List.innerHTML = top3.map((item, idx) => {
+                    const rank = idx + 1;
+                    const percent = Math.max(8, Math.round((item.totalHours / maxHours) * 100));
+                    return `
+                        <div class="top3-card rank-${rank}">
+                            <div class="top3-row">
+                                <div class="top3-left">
+                                    <div class="top3-badge">#${rank}</div>
+                                    <div class="top3-info">
+                                        <span class="top3-name">${escapeHtml(item.name)}</span>
+                                        <span class="top3-meta">${item.shiftCount} ${t('shiftsUnit')}</span>
+                                    </div>
+                                </div>
+                                <div class="top3-hours">${formatHours(item.totalHours)} ${t('hoursUnit')}</div>
+                            </div>
+                            <div class="top3-progress-track">
+                                <div class="top3-progress-fill" style="width: ${percent}%"></div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        // 2. LỊCH SỬ HOẠT ĐỘNG ĐĂNG KÝ REALTIME (SẮP XẾP SỚM NHẤT LÊN ĐẦU DỰA VÀO registeredAt)
         const nowMs = Date.now();
-        const activityEntries = allNames.map(name => {
+        const activityEntries = baseSortedNames.map(name => {
             const info = getEmployeeTimeInfo(data[name] || {});
             return { name, ...info };
-        }).sort((a, b) => (b.latestMs || 0) - (a.latestMs || 0));
+        }).sort((a, b) => {
+            const aHasTime = a.regMs > 0;
+            const bHasTime = b.regMs > 0;
+            if (aHasTime && bHasTime) return a.regMs - b.regMs;
+            if (aHasTime && !bHasTime) return -1;
+            if (!aHasTime && bHasTime) return 1;
+            return a.name.localeCompare(b.name);
+        });
 
-        activityList.innerHTML = activityEntries.map(entry => {
+        activityList.innerHTML = activityEntries.map((entry, idx) => {
             const isRecent = entry.latestMs && (nowMs - entry.latestMs < 5 * 60 * 1000);
             const tagClass = entry.isUpdated ? 'tag-updated' : 'tag-new';
             const tagText = entry.isUpdated ? t('tagUpdated') : t('tagNew');
-            const timeLine = entry.displayLabel || "Chưa có mốc thời gian";
-            const origLine = (entry.isUpdated && entry.regFormatted)
-                ? `<span class="activity-time" style="font-size:10px; opacity:0.8;">${t('regAtLabel')} ${escapeHtml(entry.regFormatted)}</span>`
+            const origTimeText = entry.regFormatted
+                ? `${t('regAtLabel')} ${entry.regFormatted}`
+                : "Chưa có mốc thời gian đăng ký ban đầu";
+            const updLine = (entry.isUpdated && entry.updFormatted)
+                ? `<span class="activity-time" style="font-size:10.5px; color: var(--warning);">${t('updAtLabel')} ${escapeHtml(entry.updFormatted)}</span>`
                 : '';
 
             return `
                 <div class="activity-item ${isRecent ? 'is-recent' : ''}">
                     <div class="activity-item-main">
                         <div class="activity-name-row">
+                            <span class="activity-order-num">#${idx + 1}</span>
                             <span class="activity-name">${escapeHtml(entry.name)}</span>
                             <span class="activity-action-tag ${tagClass}">${tagText}</span>
                         </div>
-                        <span class="activity-time">${escapeHtml(timeLine)}</span>
-                        ${origLine}
+                        <span class="activity-time">${escapeHtml(origTimeText)}</span>
+                        ${updLine}
                     </div>
                 </div>
             `;
         }).join('');
 
-        // 1. KHU VỰC LỊCH ƯU TIÊN – TÙNG
-        let priorityBodyHtml = '';
-        if (adminNames.length > 0) {
-            priorityBodyHtml = `<div class="priority-list">`;
-            adminNames.forEach(adminName => {
-                const adminData = data[adminName] || {};
-                const lichData = adminData?.lich || {};
-                const timeInfo = getEmployeeTimeInfo(adminData);
-                let hasShifts = false;
-                let shiftsItemsHtml = '';
-
-                DAYS.forEach(day => {
-                    if (lichData[day]) {
-                        hasShifts = true;
-                        const shiftInfoObj = SHIFTS.find(s => s.id === lichData[day]);
-                        const cssBadgeClass = shiftInfoObj ? shiftInfoObj.class : 'badge-double';
-                        shiftsItemsHtml += `
-                            <div class="priority-shift-item">
-                                <span class="priority-day-label">${t('dayShort_' + day)}</span>
-                                <span class="shift-badge ${cssBadgeClass}">${escapeHtml(lichData[day])}</span>
-                            </div>
-                        `;
-                    }
-                });
-
-                const timeHtml = timeInfo.displayLabel
-                    ? `<span class="priority-meta-time">${escapeHtml(timeInfo.displayLabel)}</span>`
-                    : '';
-
-                priorityBodyHtml += `
-                    <div class="priority-card">
-                        <div class="priority-card-head">
-                            <div class="priority-emp-name">
-                                <span>${escapeHtml(adminName)}</span>
-                                <span class="priority-role-tag">Ưu tiên</span>
-                            </div>
-                            ${timeHtml}
-                        </div>
-                        ${hasShifts
-                            ? `<div class="priority-shifts-grid">${shiftsItemsHtml}</div>`
-                            : `<div class="priority-empty" style="text-align:left; padding:2px 0;">Chưa có ca đăng ký.</div>`
-                        }
-                    </div>
-                `;
-            });
-            priorityBodyHtml += `</div>`;
-        } else {
-            priorityBodyHtml = `<div class="priority-empty">Chưa có lịch đăng ký ưu tiên.</div>`;
-        }
-
-        priorityContainer.innerHTML = `
-            <section class="priority-section" aria-label="Lịch ưu tiên – Tùng">
-                <div class="priority-header">
-                    <div class="priority-title">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--info)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-                        <span>LỊCH ƯU TIÊN – TÙNG</span>
-                    </div>
-                    <span class="priority-count">${adminNames.length} nhân sự</span>
-                </div>
-                ${priorityBodyHtml}
-            </section>
-        `;
-
-        // 2. BẢNG CHÍNH DÀNH CHO NHÂN SỰ THƯỜNG
-        let htmlTable = `<table><thead><tr><th style="width: 100px;">${t('dayTitle') || 'Ngày'}</th><th style="text-align: left;">Danh sách nhân sự (Thường)</th></tr></thead><tbody>`;
+        // 3. BẢNG LỊCH ĐĂNG KÝ CHUNG (BAO GỒM CẢ TÙNG, TÙNG LUÔN ĐỨNG ĐẦU TIÊN)
+        let htmlTable = `<table><thead><tr><th style="width: 100px;">${t('dayTitle') || 'Ngày'}</th><th style="text-align: left;">${t('listTitle') || 'Danh sách nhân sự đăng ký'}</th></tr></thead><tbody>`;
         
         DAYS.forEach(day => {
             const dayName = t('dayFullName_' + day);
             let dayShiftsHTML = [];
             
-            allNames.forEach(employeeName => {
+            orderedNames.forEach(employeeName => {
                 const employeeData = data[employeeName] || {};
                 const lichData = (employeeData && typeof employeeData === 'object') ? employeeData.lich : null;
                 const shiftRegistered = lichData ? lichData[day] : null;
                 
                 if (shiftRegistered) {
                     countShifts++;
-                    if (!isSpecialAdmin(employeeName)) {
-                        const shiftInfoObj = SHIFTS.find(s => s.id === shiftRegistered);
-                        const cssBadgeClass = shiftInfoObj ? shiftInfoObj.class : 'badge-double';
-                        const timeInfo = getEmployeeTimeInfo(employeeData);
-                        const titleAttr = timeInfo.displayLabel ? ` title="${escapeHtml(timeInfo.displayLabel)}"` : '';
-                        
-                        dayShiftsHTML.push(`
-                            <div${titleAttr} style="display: inline-flex; align-items: center; background: rgba(255,255,255,0.05); padding: 4px 8px; border-radius: 8px; margin: 4px 8px 4px 0; border: 1px solid var(--border-glass);">
-                                <span style="font-weight: 700; margin-right: 8px;">${escapeHtml(employeeName)}</span>
-                                <span class="shift-badge ${cssBadgeClass}" style="transform: scale(0.9); padding: 4px 8px;">${shiftRegistered}</span>
-                            </div>
-                        `);
-                    }
+                    const shiftInfoObj = SHIFTS.find(s => s.id === shiftRegistered);
+                    const cssBadgeClass = shiftInfoObj ? shiftInfoObj.class : 'badge-double';
+                    const timeInfo = getEmployeeTimeInfo(employeeData);
+                    const titleAttr = timeInfo.displayLabel ? ` title="${escapeHtml(timeInfo.displayLabel)}"` : '';
+                    
+                    dayShiftsHTML.push(`
+                        <div${titleAttr} style="display: inline-flex; align-items: center; background: rgba(255,255,255,0.05); padding: 4px 8px; border-radius: 8px; margin: 4px 8px 4px 0; border: 1px solid var(--border-glass);">
+                            <span style="font-weight: 700; margin-right: 8px;">${escapeHtml(employeeName)}</span>
+                            <span class="shift-badge ${cssBadgeClass}" style="transform: scale(0.9); padding: 4px 8px;">${escapeHtml(shiftRegistered)}</span>
+                        </div>
+                    `);
                 }
             });
             
