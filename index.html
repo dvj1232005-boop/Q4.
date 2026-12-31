@@ -50,7 +50,7 @@
         /* =========================================================
 02. RESET & BASE
         ========================================================= */
-- { box-sizing: border-box; margin: 0; padding: 0; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
         html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
         body {
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -375,6 +375,7 @@
             font-size: 10px;
             font-weight: 800;
             letter-spacing: 0.5px;
+            flex-shrink: 0;
         }
         .live-badge .dot {
             width: 6px;
@@ -457,14 +458,6 @@
             font-style: italic;
             text-align: center;
             padding: 12px 0;
-        }
-        .emp-time-sub {
-            font-size: 10px;
-            color: var(--text-muted);
-            font-family: 'JetBrains Mono', monospace;
-            font-weight: 600;
-            display: block;
-            margin-top: 2px;
         }
 
         /* =========================================================
@@ -637,7 +630,7 @@
         }
 
         /* =========================================================
-13. TOP 3 NHÂN VIÊN ĐĂNG KÝ NHIỀU GIỜ NHẤT
+13. TOP 3 NHÂN VIÊN ĐĂNG KÝ NHIỀU GIỜ NHẤT (ADMIN DASHBOARD)
         ========================================================= */
         .top3-panel {
             background: var(--bg-glass);
@@ -796,6 +789,144 @@
             padding: 12px 0;
         }
 
+        /* =========================================================
+14. BẢNG TOP 3 CÔNG KHAI (GÓC TRÊN PHẢI TRÊN DESKTOP / TRÊN ĐẦU TRÊN MOBILE)
+        ========================================================= */
+        .public-top3-widget {
+            position: fixed;
+            top: max(20px, env(safe-area-inset-top));
+            right: 20px;
+            width: 270px;
+            z-index: 40;
+            background: var(--bg-glass-heavy);
+            border: 1px solid var(--border-glass);
+            border-radius: 22px;
+            padding: 14px;
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            box-shadow: var(--shadow-card);
+            transition: all 0.3s ease;
+        }
+        .public-top3-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border-glass);
+        }
+        .public-top3-title {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .public-top3-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .public-top3-item {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding: 9px 10px;
+            border-radius: 14px;
+            background: var(--input-bg);
+            border: 1px solid var(--border-glass);
+        }
+        .public-top3-item.rank-1 {
+            border-color: rgba(245, 158, 11, 0.55);
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), var(--input-bg));
+        }
+        .public-top3-item.rank-2 {
+            border-color: rgba(148, 163, 184, 0.55);
+            background: linear-gradient(135deg, rgba(148, 163, 184, 0.16), var(--input-bg));
+        }
+        .public-top3-item.rank-3 {
+            border-color: rgba(180, 83, 9, 0.5);
+            background: linear-gradient(135deg, rgba(180, 83, 9, 0.16), var(--input-bg));
+        }
+        .public-top3-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .public-top3-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+        }
+        .public-top3-medal {
+            font-size: 18px;
+            line-height: 1;
+            flex-shrink: 0;
+        }
+        .public-top3-info {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+        .public-top3-name {
+            font-size: 12.5px;
+            font-weight: 800;
+            color: var(--text-main);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .public-top3-sub {
+            font-size: 10.5px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+        .public-top3-hours {
+            font-size: 12.5px;
+            font-weight: 800;
+            font-family: 'JetBrains Mono', monospace;
+            white-space: nowrap;
+            color: var(--text-main);
+        }
+        .public-top3-item.rank-1 .public-top3-hours { color: #fbbf24; }
+        .public-top3-item.rank-2 .public-top3-hours { color: #cbd5e1; }
+        .public-top3-item.rank-3 .public-top3-hours { color: #fb923c; }
+        :root[data-theme="light"] .public-top3-item.rank-1 .public-top3-hours { color: #b45309; }
+        :root[data-theme="light"] .public-top3-item.rank-2 .public-top3-hours { color: #475569; }
+        :root[data-theme="light"] .public-top3-item.rank-3 .public-top3-hours { color: #9a3412; }
+        .public-top3-bar {
+            width: 100%;
+            height: 4px;
+            border-radius: 999px;
+            background: var(--border-glass);
+            overflow: hidden;
+        }
+        .public-top3-fill {
+            height: 100%;
+            border-radius: 999px;
+            transition: width 0.5s ease;
+        }
+        .public-top3-item.rank-1 .public-top3-fill { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+        .public-top3-item.rank-2 .public-top3-fill { background: linear-gradient(90deg, #64748b, #cbd5e1); }
+        .public-top3-item.rank-3 .public-top3-fill { background: linear-gradient(90deg, #b45309, #fb923c); }
+        .public-top3-empty {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-style: italic;
+            text-align: center;
+            padding: 8px 0;
+        }
+
+        body.in-manager .public-top3-widget {
+            display: none !important;
+        }
+
         /* Vùng chứa ẩn cho YouTube IFrame Player */
         #ytPlayerHost {
             position: fixed;
@@ -806,6 +937,32 @@
             opacity: 0;
             pointer-events: none;
             overflow: hidden;
+        }
+
+        @media (max-width: 1120px) {
+            .public-top3-widget {
+                position: static;
+                width: 100%;
+                margin-bottom: 16px;
+                border-radius: 20px;
+                padding: 12px 14px;
+            }
+            .public-top3-list {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 8px;
+            }
+            .public-top3-item {
+                padding: 8px;
+            }
+            .public-top3-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 4px;
+            }
+            .public-top3-hours {
+                font-size: 11.5px;
+            }
         }
 
         @media (max-width: 600px) {
@@ -823,6 +980,16 @@
             .bm-controls-row { justify-content: center; }
             .top3-panel { padding: 16px; }
             .top3-card { padding: 12px 14px; }
+        }
+
+        @media (max-width: 520px) {
+            .public-top3-list {
+                grid-template-columns: 1fr;
+            }
+            .public-top3-row {
+                flex-direction: row;
+                align-items: center;
+            }
         }
     </style>
 </head>
@@ -902,6 +1069,20 @@
 
     <div id="toastContainer" class="toast-container"></div>
 
+    <!-- BẢNG TOP 3 CÔNG KHAI (TẤT CẢ NHÂN VIÊN ĐỀU XEM ĐƯỢC) -->
+    <aside class="public-top3-widget" id="publicTop3Widget" aria-label="Top 3 nhân viên đăng ký nhiều giờ làm nhất">
+        <div class="public-top3-head">
+            <div class="public-top3-title">
+                <span>🏆</span>
+                <span data-i18n="top3PublicTitle">TOP 3 Giờ Làm Tuần</span>
+            </div>
+            <span class="live-badge"><span class="dot"></span>LIVE</span>
+        </div>
+        <div class="public-top3-list" id="publicTop3List">
+            <div class="public-top3-empty" data-i18n="emptyData">Không có dữ liệu trong tuần này.</div>
+        </div>
+    </aside>
+
     <main class="card" id="userCard">
         <div class="card-header">
             <h2 class="card-title" data-i18n="title">Đăng Ký Ca Làm</h2>
@@ -918,7 +1099,6 @@
             <div class="slogan-container">
                 <span id="typewriter-text" class="slogan-text"></span><span class="type-cursor">|</span>
             </div>
-
         </div>
         
         <div id="lockStatus">
@@ -1137,6 +1317,7 @@
             supportDesc: "Nhằm đảm bảo trải nghiệm tốt nhất, nếu bạn gặp bất kỳ khó khăn nào trong thao tác hoặc phát hiện điểm bất cập của hệ thống, vui lòng liên hệ <strong style='color: var(--primary); font-size: 15px;'>host LanAnh</strong>. Chúng tôi sẽ tiếp nhận và xử lý ngay lập tức.",
             dayTitle: "Ngày", listTitle: "Danh sách nhân sự đăng ký",
             top3Title: "Top 3 Nhân Viên Đăng Ký Nhiều Giờ Nhất",
+            top3PublicTitle: "TOP 3 Giờ Làm Tuần",
             hoursUnit: "giờ", shiftsUnit: "ca",
             recentActivity: "Hoạt Động Đăng Ký Realtime",
             regAtLabel: "Đăng ký lúc", updAtLabel: "Cập nhật lúc", tagNew: "Mới", tagUpdated: "Cập nhật",
@@ -1155,6 +1336,7 @@
             supportDesc: "To ensure the best experience, if you encounter any difficulties or identify any system issues, please contact <strong style='color: var(--primary); font-size: 15px;'>host PhuongAnh</strong>. We will address and resolve them immediately.",
             dayTitle: "Date", listTitle: "Registered Staff",
             top3Title: "Top 3 Most Registered Hours",
+            top3PublicTitle: "TOP 3 Weekly Hours",
             hoursUnit: "hrs", shiftsUnit: "shifts",
             recentActivity: "Realtime Registration Activity",
             regAtLabel: "Registered at", updAtLabel: "Updated at", tagNew: "New", tagUpdated: "Updated",
@@ -1173,6 +1355,7 @@
             supportDesc: "为了确保最佳体验，如果您在操作中遇到任何困难或发现系统问题，请联系 <strong style='color: var(--primary); font-size: 15px;'>host PhuongAnh</strong>。我们将立即处理并解决。",
             dayTitle: "日期", listTitle: "员工名单",
             top3Title: "排班工时前三名",
+            top3PublicTitle: "本周工时 TOP 3",
             hoursUnit: "小时", shiftsUnit: "班次",
             recentActivity: "实时注册动态",
             regAtLabel: "注册于", updAtLabel: "更新于", tagNew: "新增", tagUpdated: "已更新",
@@ -1191,6 +1374,7 @@
             supportDesc: "최상의 경험을 보장하기 위해 시스템 작동 중 어려움을 겪거나 문제를 발견하면 <strong style='color: var(--primary); font-size: 15px;'>host PhuongAnh</strong> 에게 문의하십시오. 즉시 처리하고 해결해 드리겠습니다.",
             dayTitle: "날짜", listTitle: "직원 명단",
             top3Title: "최다 근무 시간 TOP 3",
+            top3PublicTitle: "주간 근무시간 TOP 3",
             hoursUnit: "시간", shiftsUnit: "교대",
             recentActivity: "실시간 등록 활동",
             regAtLabel: "등록 시간", updAtLabel: "수정 시간", tagNew: "신규", tagUpdated: "수정됨",
@@ -1209,6 +1393,7 @@
             supportDesc: "最高の体験を保証するため、操作中に困難が生じたり、システムの問題を発見した場合は、<strong style='color: var(--primary); font-size: 15px;'>host PhuongAnh</strong> にご連絡ください。直ちに対応し、解決いたします。",
             dayTitle: "日付", listTitle: "スタッフリスト",
             top3Title: "登録時間トップ3",
+            top3PublicTitle: "週間シフト時間 TOP 3",
             hoursUnit: "時間", shiftsUnit: "シフト",
             recentActivity: "リアルタイム登録履歴",
             regAtLabel: "登録日時", updAtLabel: "更新日時", tagNew: "新規", tagUpdated: "更新",
@@ -1245,6 +1430,7 @@
 
         updateStatusUI();
         updateBgmUI();
+        renderPublicTop3(latestPublicData);
         if (!document.getElementById("adminPanel").classList.contains("hidden") && latestAdminData !== null) {
             renderAdminData(latestAdminData);
         }
@@ -1313,6 +1499,34 @@
         return String(str).replace(/[&<>"']/g, s => ({
             '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
         }[s]));
+    }
+
+    function computeTop3Hours(data) {
+        const names = Object.keys(data || {});
+        const stats = names.map(name => {
+            const employeeData = data[name] || {};
+            const lichData = (employeeData && typeof employeeData === 'object') ? employeeData.lich : null;
+            let totalHours = 0;
+            let shiftCount = 0;
+
+            if (lichData && typeof lichData === 'object') {
+                DAYS.forEach(day => {
+                    const shiftCode = lichData[day];
+                    if (shiftCode) {
+                        shiftCount++;
+                        totalHours += getShiftHours(shiftCode);
+                    }
+                });
+            }
+            return { name, totalHours, shiftCount };
+        }).filter(item => item.shiftCount > 0)
+          .sort((a, b) => {
+              if (b.totalHours !== a.totalHours) return b.totalHours - a.totalHours;
+              if (b.shiftCount !== a.shiftCount) return b.shiftCount - a.shiftCount;
+              return a.name.localeCompare(b.name);
+          });
+
+        return stats.slice(0, 3);
     }
 
     // --- 3. MODULE ĐỒNG BỘ THỜI GIAN THỰC (MÚI GIỜ VIỆT NAM UTC+7) ---
@@ -2142,6 +2356,7 @@
     }
 
     document.getElementById("managerBtn").onclick = () => {
+        document.body.classList.add("in-manager");
         document.getElementById("userCard").classList.add("hidden");
         document.getElementById("managerBox").classList.remove("hidden");
         initSwipeTrail();
@@ -2149,6 +2364,7 @@
 
     document.getElementById("logoutBtn").onclick = () => {
         detachAdminListeners();
+        document.body.classList.remove("in-manager");
         document.getElementById("adminPanel").classList.add("hidden");
         document.getElementById("managerBox").classList.add("hidden");
         document.getElementById("userCard").classList.remove("hidden");
@@ -2206,7 +2422,7 @@
         updateBgmUI();
     }
 
-    // --- 12. LOGIC QUẢN LÝ NHÂN SỰ REALTIME (TOP 3 GIỜ, ACTIVITY SỚM NHẤT, BẢNG CHUNG TÙNG ĐẦU TIÊN) ---
+    // --- 12. LOGIC QUẢN LÝ NHÂN SỰ REALTIME ---
     let prevTotalUsers = 0;
     let prevTotalShifts = 0;
 
@@ -2259,7 +2475,7 @@
         const activityList = document.getElementById("activityList");
         const top3List = document.getElementById("top3List");
 
-        // Sắp xếp danh sách nhân viên cho bảng lịch: Tùng luôn đứng đầu tiên, các nhân viên còn lại giữ thứ tự localeCompare
+        // Sắp xếp bảng lịch: Tùng luôn đứng đầu tiên, các nhân viên còn lại giữ thứ tự localeCompare
         const baseSortedNames = Object.keys(data || {}).sort((a, b) => a.localeCompare(b));
         const orderedNames = [
             ...baseSortedNames.filter(isTungName),
@@ -2280,32 +2496,8 @@
         const countUsers = orderedNames.length;
         let countShifts = 0;
 
-        // 1. TÍNH TỔNG SỐ GIỜ & SỐ CA CHO TỪNG NHÂN VIÊN -> BẢNG TOP 3
-        const hoursStats = orderedNames.map(name => {
-            const employeeData = data[name] || {};
-            const lichData = (employeeData && typeof employeeData === 'object') ? employeeData.lich : null;
-            let totalHours = 0;
-            let shiftCount = 0;
-
-            if (lichData && typeof lichData === 'object') {
-                DAYS.forEach(day => {
-                    const shiftCode = lichData[day];
-                    if (shiftCode) {
-                        shiftCount++;
-                        totalHours += getShiftHours(shiftCode);
-                    }
-                });
-            }
-
-            return { name, totalHours, shiftCount };
-        }).filter(item => item.shiftCount > 0)
-          .sort((a, b) => {
-              if (b.totalHours !== a.totalHours) return b.totalHours - a.totalHours;
-              if (b.shiftCount !== a.shiftCount) return b.shiftCount - a.shiftCount;
-              return a.name.localeCompare(b.name);
-          });
-
-        const top3 = hoursStats.slice(0, 3);
+        // 1. BẢNG TOP 3 NHÂN VIÊN ĐĂNG KÝ NHIỀU GIỜ NHẤT
+        const top3 = computeTop3Hours(data);
         const maxHours = top3.length > 0 ? Math.max(top3[0].totalHours, 1) : 1;
 
         if (top3List) {
@@ -2336,7 +2528,7 @@
             }
         }
 
-        // 2. LỊCH SỬ HOẠT ĐỘNG ĐĂNG KÝ REALTIME (SẮP XẾP SỚM NHẤT LÊN ĐẦU DỰA VÀO registeredAt)
+        // 2. LỊCH SỬ HOẠT ĐỘNG ĐĂNG KÝ REALTIME (SẮP XẾP SỚM NHẤT -> MUỘN NHẤT DỰA VÀO registeredAt)
         const nowMs = Date.now();
         const activityEntries = baseSortedNames.map(name => {
             const info = getEmployeeTimeInfo(data[name] || {});
@@ -2473,6 +2665,51 @@
             }); requestAnimationFrame(updatePhysics);
         } requestAnimationFrame(updatePhysics);
     }
+
+    // --- 16. ĐỒNG BỘ REALTIME BẢNG TOP 3 CÔNG KHAI (TẤT CẢ NHÂN VIÊN) ---
+    let latestPublicData = {};
+
+    function renderPublicTop3(data) {
+        const listEl = document.getElementById("publicTop3List");
+        if (!listEl) return;
+
+        const top3 = computeTop3Hours(data);
+        if (top3.length === 0) {
+            listEl.innerHTML = `<div class="public-top3-empty">${t('emptyData')}</div>`;
+            return;
+        }
+
+        const medals = ["🥇", "🥈", "🥉"];
+        const maxHours = Math.max(top3[0].totalHours, 1);
+
+        listEl.innerHTML = top3.map((item, idx) => {
+            const rank = idx + 1;
+            const percent = Math.max(8, Math.round((item.totalHours / maxHours) * 100));
+            return `
+                <div class="public-top3-item rank-${rank}">
+                    <div class="public-top3-row">
+                        <div class="public-top3-left">
+                            <span class="public-top3-medal">${medals[idx]}</span>
+                            <div class="public-top3-info">
+                                <span class="public-top3-name" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</span>
+                                <span class="public-top3-sub">${item.shiftCount} ${t('shiftsUnit')}</span>
+                            </div>
+                        </div>
+                        <span class="public-top3-hours">${formatHours(item.totalHours)} ${t('hoursUnit')}</span>
+                    </div>
+                    <div class="public-top3-bar">
+                        <div class="public-top3-fill" style="width: ${percent}%"></div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    onValue(ref(db, "dangKy"), (snapshot) => {
+        latestPublicData = snapshot.exists() ? (snapshot.val() || {}) : {};
+        renderPublicTop3(latestPublicData);
+    });
+
     updateLanguageUI();
 </script>
 
